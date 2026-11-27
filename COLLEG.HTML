@@ -1,0 +1,39 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>University Admission</title>
+</head>
+<body>
+
+    <h1>University Admission Age Checker</h1>
+
+    <p>Enter your age:</p>
+
+    <input type="number" id="age" placeholder="Enter your age">
+
+    <button onclick="checkAge()">Check Age</button>
+
+    <h3 id="result"></h3>
+
+    <script>
+        function checkAge() {
+            let age = document.getElementById("age").value;
+
+            if (age == "") {
+                document.getElementById("result").innerHTML =
+                "Please enter your age!";
+            }
+            else if (age >= 18) {
+                document.getElementById("result").innerHTML =
+                "Congratulations! You are eligible for university admission.";
+            }
+            else {
+                document.getElementById("result").innerHTML =
+                "Sorry! You are not eligible. Minimum age is 18 years.";
+            }
+        }
+    </script>
+
+</body>
+</html>

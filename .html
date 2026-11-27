@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blood Connect India – Donate Blood, Save Lives</title>
+<meta name="description" content="Blood Connect India connects blood donors with people in need across India.">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<style>
+:root{--red:#c0152f;--dark:#8a0f22;--soft:#fff3f4;--ink:#2b2b33}
+html{scroll-behavior:smooth}
+body{font-family:'Segoe UI','Nirmala UI','Noto Sans Devanagari',system-ui,Arial,sans-serif;color:var(--ink);padding-top:70px}
+.navbar{background:#fff;box-shadow:0 2px 12px rgba(0,0,0,.08)}
+.brand{font-weight:800;color:var(--red)!important;letter-spacing:.3px}
+.brand span{color:var(--ink)}
+.nav-link{font-weight:600;color:var(--ink)!important}
+.nav-link:hover{color:var(--red)!important}
+.btn-red{background:var(--red);color:#fff;border:0;font-weight:600;padding:.65rem 1.5rem;border-radius:50px}
+.btn-red:hover{background:var(--dark);color:#fff}
+.btn-outline-red{border:2px solid var(--red);color:var(--red);font-weight:600;padding:.6rem 1.5rem;border-radius:50px;background:transparent}
+.btn-outline-red:hover,.btn-outline-red.active{background:var(--red);color:#fff}
+.lang .btn{padding:.3rem .85rem;font-size:.85rem;border-radius:0!important}
+.lang .btn:first-child{border-radius:50px 0 0 50px!important}
+.lang .btn:last-child{border-radius:0 50px 50px 0!important}
+.hero{background:linear-gradient(135deg,#8a0f22 0%,#c0152f 55%,#e2384f 100%);color:#fff;padding:90px 0 80px;position:relative;overflow:hidden}
+.hero h1{font-weight:800;font-size:clamp(2rem,5vw,3.4rem)}
+.hero .drop{font-size:12rem;opacity:.12;position:absolute;right:6%;top:10px;line-height:1}
+.hero .btn-light{border-radius:50px;font-weight:700;color:var(--red);padding:.65rem 1.6rem}
+.stat{background:#fff;border-radius:16px;padding:22px;box-shadow:0 6px 20px rgba(0,0,0,.08);text-align:center;margin-top:-45px}
+.stat h3{color:var(--red);font-weight:800;margin:0}
+section{padding:70px 0}
+.sec-title{font-weight:800;margin-bottom:8px}
+.sec-title::after{content:"";display:block;width:60px;height:4px;background:var(--red);border-radius:4px;margin-top:8px}
+.center .sec-title::after{margin-left:auto;margin-right:auto}
+.card-x{border:0;border-radius:16px;box-shadow:0 4px 18px rgba(0,0,0,.07);transition:.25s;height:100%}
+.card-x:hover{transform:translateY(-5px)}
+.ico{width:56px;height:56px;border-radius:14px;background:var(--soft);display:flex;align-items:center;justify-content:center;font-size:1.7rem;margin-bottom:12px}
+.bg-soft{background:var(--soft)}
+.bg-badge{display:inline-block;background:var(--red);color:#fff;font-weight:800;border-radius:10px;padding:4px 12px}
+.form-control,.form-select{border-radius:10px;padding:.65rem .9rem}
+.form-control:focus,.form-select:focus{border-color:var(--red);box-shadow:0 0 0 .2rem rgba(192,21,47,.15)}
+.compat td,.compat th{text-align:center;vertical-align:middle}
+.accordion-button:not(.collapsed){background:var(--soft);color:var(--dark)}
+footer{background:#1d1d24;color:#c9c9d1;padding:50px 0 20px}
+footer a{color:#c9c9d1;text-decoration:none}footer a:hover{color:#fff}
+#toTop{position:fixed;right:18px;bottom:18px;display:none;z-index:99;border-radius:50%;width:46px;height:46px;padding:0}
+</style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg fixed-top">
+ <div class="container">
+  <a class="navbar-brand brand" href="#home">🩸 Blood<span>Connect</span> India</a>
+  <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#nav" aria-label="Menu"><span class="navbar-toggler-icon"></span></button>
+  <div class="collapse navbar-collapse" id="nav">
+   <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
+    <li class="nav-item"><a class="nav-link" href="#home" data-i18n="nHome"></a></li>
+    <li class="nav-item"><a class="nav-link" href="#find" data-i18n="nFind"></a></li>
+    <li class="nav-item"><a class="nav-link" href="#eligibility" data-i18n="nElig"></a></li>
+    <li class="nav-item"><a class="nav-link" href="#compat" data-i18n="nCompat"></a></li>
+    <li class="nav-item"><a class="nav-link" href="#faq" data-i18n="nFaq"></a></li>
+    <li class="nav-item ms-lg-2 my-2 my-lg-0"><a class="btn btn-red btn-sm" href="#register" data-i18n="nBecome"></a></li>
+    <li class="nav-item ms-lg-2">
+     <div class="btn-group lang" role="group" aria-label="Language">
+      <button type="button" id="langEn" class="btn btn-outline-red">EN</button>
+      <button type="button" id="langHi" class="btn btn-outline-red">हिन्दी</button>
+     </div>
+    </li>
+   </ul>
+  </div>
+ </div>
+</nav>
+
+<header class="hero" id="home">
+ <div class="drop">🩸</div>
+ <div class="container position-relative">
+  <div class="row"><div class="col-lg-7">
+   <span class="badge bg-light text-danger mb-3 px-3 py-2" data-i18n="heroBadge"></span>
+   <h1 data-i18n-html="heroH1"></h1>
+   <p class="lead my-4" data-i18n="heroP"></p>
+   <a href="#register" class="btn btn-light me-2 mb-2" data-i18n="heroB1"></a>
+   <a href="#request" class="btn btn-outline-light mb-2" style="border-radius:50px;font-weight:600;padding:.65rem 1.6rem" data-i18n="heroB2"></a>
+  </div></div>
+ </div>
+</header>
+
+<div class="container">
+ <div class="row g-3">
+  <div class="col-6 col-md-3"><div class="stat"><h3 data-count="12500">0</h3><small data-i18n="stDonors"></small></div></div>
+  <div class="col-6 col-md-3"><div class="stat"><h3 data-count="8400">0</h3><small data-i18n="stDone"></small></div></div>
+  <div class="col-6 col-md-3"><div class="stat"><h3 data-count="28">0</h3><small data-i18n="stStates"></small></div></div>
+  <div class="col-6 col-md-3"><div class="stat"><h3 data-count="450">0</h3><small data-i18n="stCities"></small></div></div>
+ </div>
+</div>
+
+<section>
+ <div class="container">
+  <div class="center text-center mb-5"><h2 class="sec-title" data-i18n="howTitle"></h2><p class="text-muted" data-i18n="howSub"></p></div>
+  <div class="row g-4">
+   <div class="col-md-4"><div class="card card-x p-4"><div class="ico">📝</div><h5 data-i18n="how1t"></h5><p class="text-muted mb-0" data-i18n="how1p"></p></div></div>
+   <div class="col-md-4"><div class="card card-x p-4"><div class="ico">🔍</div><h5 data-i18n="how2t"></h5><p class="text-muted mb-0" data-i18n="how2p"></p></div></div>
+   <div class="col-md-4"><div class="card card-x p-4"><div class="ico">❤️</div><h5 data-i18n="how3t"></h5><p class="text-muted mb-0" data-i18n="how3p"></p></div></div>
+  </div>
+ </div>
+</section>
+
+<section class="bg-soft" id="find">
+ <div class="container">
+  <h2 class="sec-title" data-i18n="fTitle"></h2>
+  <p class="text-muted mb-4" data-i18n="fSub"></p>
+  <div class="row g-3 mb-4">
+   <div class="col-md-4"><select id="sGroup" class="form-select"><option value="" data-i18n="allGroups"></option></select></div>
+   <div class="col-md-5"><input id="sCity" class="form-control" data-i18n-ph="phSearchCity"></div>
+   <div class="col-md-3 d-grid"><button id="sBtn" class="btn btn-red" data-i18n="searchBtn"></button></div>
+  </div>
+  <p id="sCount" class="fw-semibold"></p>
+  <div id="results" class="row g-3"></div>
+ </div>
+</section>
+
+<section id="register">
+ <div class="container">
+  <div class="row g-5 align-items-center">
+   <div class="col-lg-5">
+    <h2 class="sec-title" data-i18n="rgTitle"></h2>
+    <p class="text-muted" data-i18n="rgSub"></p>
+    <ul class="list-unstyled text-muted">
+     <li class="mb-2">✅ <span data-i18n="rg1"></span></li>
+     <li class="mb-2">✅ <span data-i18n="rg2"></span></li>
+     <li class="mb-2">✅ <span data-i18n="rg3"></span></li>
+    </ul>
+   </div>
+   <div class="col-lg-7">
+    <div class="card card-x p-4">
+     <form id="donorForm" novalidate>
+      <div class="row g-3">
+       <div class="col-md-6"><label class="form-label" data-i18n="lblName"></label><input id="dName" class="form-control" data-i18n-ph="phName"><div class="invalid-feedback" data-i18n="vName"></div></div>
+       <div class="col-md-6"><label class="form-label" data-i18n="lblPhone"></label><input id="dPhone" class="form-control" maxlength="10" inputmode="numeric" data-i18n-ph="phPhone"><div class="invalid-feedback" data-i18n="vPhone"></div></div>
+       <div class="col-md-4"><label class="form-label" data-i18n="lblAge"></label><input id="dAge" type="number" class="form-control" placeholder="18-65"><div class="invalid-feedback" data-i18n="vAge"></div></div>
+       <div class="col-md-4"><label class="form-label" data-i18n="lblGroup"></label><select id="dGroup" class="form-select"><option value="" data-i18n="choose"></option></select><div class="invalid-feedback" data-i18n="vGroup"></div></div>
+       <div class="col-md-4"><label class="form-label" data-i18n="lblCity"></label><input id="dCity" class="form-control" data-i18n-ph="phCity"><div class="invalid-feedback" data-i18n="vCity"></div></div>
+       <div class="col-12">
+        <div class="form-check"><input class="form-check-input" type="checkbox" id="dAgree"><label class="form-check-label" for="dAgree" data-i18n="agree"></label><div class="invalid-feedback" data-i18n="vAgree"></div></div>
+       </div>
+       <div class="col-12 d-grid"><button class="btn btn-red btn-lg" type="submit" data-i18n="regBtn"></button></div>
+      </div>
+     </form>
+     <div id="dMsg" class="alert mt-3 d-none mb-0"></div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="bg-soft" id="request">
+ <div class="container">
+  <div class="row justify-content-center"><div class="col-lg-8">
+   <h2 class="sec-title" data-i18n="rqTitle"></h2>
+   <p class="text-muted mb-4" data-i18n="rqSub"></p>
+   <div class="card card-x p-4">
+    <form id="reqForm" novalidate>
+     <div class="row g-3">
+      <div class="col-md-6"><label class="form-label" data-i18n="lblPatient"></label><input id="rName" class="form-control"><div class="invalid-feedback" data-i18n="vPatient"></div></div>
+      <div class="col-md-6"><label class="form-label" data-i18n="lblContact"></label><input id="rPhone" class="form-control" maxlength="10" inputmode="numeric"><div class="invalid-feedback" data-i18n="vPhone"></div></div>
+      <div class="col-md-4"><label class="form-label" data-i18n="lblGroup"></label><select id="rGroup" class="form-select"><option value="" data-i18n="choose"></option></select><div class="invalid-feedback" data-i18n="vGroup"></div></div>
+      <div class="col-md-4"><label class="form-label" data-i18n="lblUnits"></label><input id="rUnits" type="number" min="1" max="10" value="1" class="form-control"><div class="invalid-feedback" data-i18n="vUnits"></div></div>
+      <div class="col-md-4"><label class="form-label" data-i18n="lblCity"></label><input id="rCity" class="form-control"><div class="invalid-feedback" data-i18n="vCity"></div></div>
+      <div class="col-12"><label class="form-label" data-i18n="lblHosp"></label><input id="rHosp" class="form-control" data-i18n-ph="phHosp"></div>
+      <div class="col-12 d-grid"><button class="btn btn-red btn-lg" type="submit" data-i18n="rqBtn"></button></div>
+     </div>
+    </form>
+    <div id="rMsg" class="alert alert-info mt-3 d-none mb-0"></div>
+   </div>
+  </div></div>
+ </div>
+</section>
+
+<section id="eligibility">
+ <div class="container">
+  <div class="row g-5 align-items-start">
+   <div class="col-lg-6">
+    <h2 class="sec-title" data-i18n="elTitle"></h2>
+    <p class="text-muted" data-i18n="elSub"></p>
+    <div class="card card-x p-4">
+     <div class="mb-3"><label class="form-label" data-i18n="lblEAge"></label><input id="eAge" type="number" class="form-control" data-i18n-ph="phYears"></div>
+     <div class="mb-3"><label class="form-label" data-i18n="lblEWt"></label><input id="eWt" type="number" class="form-control" placeholder="kg"></div>
+     <div class="mb-3"><label class="form-label"><span data-i18n="lblELast"></span> <small class="text-muted" data-i18n="hintELast"></small></label><input id="eLast" type="number" min="0" class="form-control"></div>
+     <div class="mb-3"><label class="form-label" data-i18n="lblESick"></label><select id="eSick" class="form-select"><option value="no" data-i18n="optNo"></option><option value="yes" data-i18n="optYes"></option></select></div>
+     <button id="eBtn" class="btn btn-red w-100" data-i18n="checkBtn"></button>
+     <div id="eOut" class="alert mt-3 d-none mb-0"></div>
+    </div>
+   </div>
+   <div class="col-lg-6">
+    <h5 class="mb-3" data-i18n="rulesTitle"></h5>
+    <ul class="text-muted lh-lg">
+     <li data-i18n="rule1"></li>
+     <li data-i18n="rule2"></li>
+     <li data-i18n="rule3"></li>
+     <li data-i18n="rule4"></li>
+     <li data-i18n="rule5"></li>
+    </ul>
+    <p class="small text-muted" data-i18n="ruleNote"></p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="bg-soft" id="compat">
+ <div class="container">
+  <div class="center text-center mb-4"><h2 class="sec-title" data-i18n="cpTitle"></h2><p class="text-muted" data-i18n="cpSub"></p></div>
+  <div class="table-responsive">
+   <table class="table table-bordered bg-white compat">
+    <thead class="table-danger"><tr><th data-i18n="thGroup"></th><th data-i18n="thGive"></th><th data-i18n="thGet"></th></tr></thead>
+    <tbody id="compBody"></tbody>
+   </table>
+  </div>
+ </div>
+</section>
+
+<section id="faq">
+ <div class="container">
+  <div class="row justify-content-center"><div class="col-lg-8">
+   <div class="center text-center mb-4"><h2 class="sec-title" data-i18n="faqTitle"></h2></div>
+   <div class="accordion" id="faqAcc">
+    <div class="accordion-item"><h2 class="accordion-header"><button class="accordion-button" data-bs-toggle="collapse" data-bs-target="#f1" data-i18n="q1"></button></h2><div id="f1" class="accordion-collapse collapse show" data-bs-parent="#faqAcc"><div class="accordion-body" data-i18n="a1"></div></div></div>
+    <div class="accordion-item"><h2 class="accordion-header"><button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#f2" data-i18n="q2"></button></h2><div id="f2" class="accordion-collapse collapse" data-bs-parent="#faqAcc"><div class="accordion-body" data-i18n="a2"></div></div></div>
+    <div class="accordion-item"><h2 class="accordion-header"><button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#f3" data-i18n="q3"></button></h2><div id="f3" class="accordion-collapse collapse" data-bs-parent="#faqAcc"><div class="accordion-body" data-i18n="a3"></div></div></div>
+    <div class="accordion-item"><h2 class="accordion-header"><button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#f4" data-i18n="q4"></button></h2><div id="f4" class="accordion-collapse collapse" data-bs-parent="#faqAcc"><div class="accordion-body" data-i18n="a4"></div></div></div>
+   </div>
+  </div></div>
+ </div>
+</section>
+
+<footer>
+ <div class="container">
+  <div class="row g-4">
+   <div class="col-md-5"><h5 class="text-white">🩸 Blood Connect India</h5><p data-i18n="ftAbout"></p></div>
+   <div class="col-md-3"><h6 class="text-white" data-i18n="ftLinks"></h6><ul class="list-unstyled"><li><a href="#find" data-i18n="nFind"></a></li><li><a href="#register" data-i18n="ftReg"></a></li><li><a href="#request" data-i18n="ftReq"></a></li><li><a href="#faq" data-i18n="nFaq"></a></li></ul></div>
+   <div class="col-md-4"><h6 class="text-white" data-i18n="ftHelp"></h6><p class="mb-1">📞 <span data-i18n="ftEmerg"></span>: 112</p><p class="mb-1">📞 <span data-i18n="ftBlood"></span>: 104</p><p>✉️ help@bloodconnectindia.example</p></div>
+  </div>
+  <hr class="border-secondary">
+  <p class="text-center small mb-0">© <span id="yr"></span> Blood Connect India. <span data-i18n="ftMade"></span></p>
+ </div>
+</footer>
+
+<button id="toTop" class="btn btn-red" aria-label="Top">↑</button>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+(function(){
+ var T={
+ en:{
+  title:"Blood Connect India – Donate Blood, Save Lives",
+  nHome:"Home",nFind:"Find Donor",nElig:"Eligibility",nCompat:"Compatibility",nFaq:"FAQ",nBecome:"Become a Donor",
+  heroBadge:"Every drop counts",heroH1:"One donation,<br>three lives.",
+  heroP:"Blood Connect India links blood donors with people who urgently need blood — fast, free and simple.",
+  heroB1:"Become a Donor",heroB2:"Need Blood?",
+  stDonors:"Registered Donors",stDone:"Requests Fulfilled",stStates:"States Covered",stCities:"Cities",
+  howTitle:"How It Works",howSub:"Just 3 simple steps",
+  how1t:"1. Register",how1p:"Sign up as a donor with your blood group, city and contact details.",
+  how2t:"2. Find a donor",how2p:"Select a blood group and city to instantly see donors near you.",
+  how3t:"3. Save a life",how3p:"Contact a donor or post a request and get help when it matters most.",
+  fTitle:"Find a Blood Donor",fSub:"Search by blood group and city.",allGroups:"All Blood Groups",phSearchCity:"Enter city (e.g. Rajkot)",searchBtn:"Search",
+  rgTitle:"Donor Registration",rgSub:"One small step from you can change someone's whole life. Fill in the form and join our donor list.",
+  rg1:"100% free registration",rg2:"You are contacted only when needed",rg3:"You can remove your name anytime",
+  lblName:"Full Name *",lblPhone:"Phone *",lblAge:"Age *",lblGroup:"Blood Group *",lblCity:"City *",
+  phName:"Your name",phPhone:"10-digit mobile number",phCity:"City",choose:"Select",
+  vName:"Enter a name with at least 3 letters.",vPhone:"Enter a valid 10-digit mobile number (starting with 6-9).",vAge:"Age must be between 18 and 65.",vGroup:"Select a blood group.",vCity:"Enter the city name.",
+  agree:"I am willingly becoming a donor and the information I gave is correct.",vAgree:"Please tick this to continue.",regBtn:"Register",
+  rqTitle:"Emergency Blood Request",rqSub:"Post a request and we will show you matching donors.",
+  lblPatient:"Patient name *",lblContact:"Contact number *",lblUnits:"Units *",lblHosp:"Hospital",phHosp:"Hospital name (optional)",
+  vPatient:"Enter the patient name.",vUnits:"Units must be between 1 and 10.",rqBtn:"Send Request",
+  elTitle:"Can I Donate?",elSub:"Take a quick check.",
+  lblEAge:"Age",lblEWt:"Weight (kg)",lblELast:"How many months ago was your last donation?",hintELast:"(enter 0 if never)",lblESick:"Are you sick or have a fever right now?",
+  optNo:"No",optYes:"Yes",phYears:"Years",checkBtn:"Check",
+  rulesTitle:"Basic donation rules",
+  rule1:"Age between 18 and 65 years.",rule2:"Weight of at least 45 kg.",rule3:"Haemoglobin of 12.5 g/dL or more.",
+  rule4:"At least 3 months since your last donation (4 months for women).",rule5:"You should be healthy on the day, with no fever or infection.",
+  ruleNote:"The final decision always rests with the blood bank doctor.",
+  cpTitle:"Blood Group Compatibility",cpSub:"Who can give blood to whom",thGroup:"Blood Group",thGive:"Can donate to",thGet:"Can receive from",
+  faqTitle:"Frequently Asked Questions",
+  q1:"How long does blood donation take?",a1:"The whole process takes about 30-45 minutes, and the actual donation is only 8-10 minutes.",
+  q2:"Does donating blood cause weakness?",a2:"No. Your body replaces the fluid within hours and the red cells within a few weeks. Rest and drink water after donating.",
+  q3:"How often can I donate blood?",a3:"Men can donate whole blood every 3 months and women every 4 months.",
+  q4:"Is my information safe?",a4:"In this demo website, data is saved only in your own browser and is never sent to a server.",
+  ftAbout:"A bridge between donors and people in need. Because there is no substitute for blood.",ftLinks:"Quick Links",ftReg:"Register",ftReq:"Request Blood",
+  ftHelp:"Helpline",ftEmerg:"Emergency",ftBlood:"Blood Helpline",ftMade:"Made with ❤️ for humanity.",
+  nDonors:"{n} donor(s) found",noDonors:"No donors found for this search yet. Try a different city or blood group.",yrs:"yrs",
+  dup:"This mobile number is already registered.",thanks:"Thank you {name}! You are now a donor at Blood Connect India. ❤️",
+  rqOkH:"Request received.",
+  rqMatch:"{n} compatible donor(s) found in {city}. Search {g} in {city} under Find Donor to contact them.",
+  rqNone:"No compatible donor found in {city} right now. Please contact a nearby blood bank or helpline 104.",
+  eFill:"Please fill all three fields first.",eFailH:"Not eligible right now:",
+  eAge:"Age must be between 18 and 65.",eWt:"Weight must be at least 45 kg.",eLast:"At least 3 months must pass since your last donation.",eSick:"Do not donate while sick; wait until you recover.",
+  eOkH:"Congratulations! 🎉",eOkP:"You appear eligible to donate blood. The final check will happen at the blood bank."
+ },
+ hi:{
+  title:"ब्लड कनेक्ट इंडिया – रक्तदान करें, जीवन बचाएँ",
+  nHome:"होम",nFind:"डोनर खोजें",nElig:"पात्रता",nCompat:"संगतता",nFaq:"सवाल-जवाब",nBecome:"डोनर बनें",
+  heroBadge:"हर बूंद कीमती है",heroH1:"एक दान,<br>तीन ज़िंदगियाँ।",
+  heroP:"ब्लड कनेक्ट इंडिया रक्तदाताओं को उन लोगों से जोड़ता है जिन्हें तुरंत खून की ज़रूरत है — तेज़, मुफ़्त और आसान।",
+  heroB1:"डोनर बनें",heroB2:"खून चाहिए?",
+  stDonors:"पंजीकृत डोनर",stDone:"पूरी हुई रिक्वेस्ट",stStates:"राज्य",stCities:"शहर",
+  howTitle:"यह कैसे काम करता है",howSub:"सिर्फ़ 3 आसान स्टेप",
+  how1t:"1. रजिस्टर करें",how1p:"अपने ब्लड ग्रुप, शहर और संपर्क की जानकारी के साथ डोनर के रूप में रजिस्टर करें।",
+  how2t:"2. डोनर खोजें",how2p:"ब्लड ग्रुप और शहर चुनकर अपने पास के डोनर तुरंत देखें।",
+  how3t:"3. जान बचाएँ",how3p:"किसी डोनर से संपर्क करें या रिक्वेस्ट डालें और ज़रूरत के समय मदद पाएँ।",
+  fTitle:"ब्लड डोनर खोजें",fSub:"ब्लड ग्रुप और शहर से खोजें।",allGroups:"सभी ब्लड ग्रुप",phSearchCity:"शहर लिखें (जैसे Rajkot)",searchBtn:"खोजें",
+  rgTitle:"डोनर रजिस्ट्रेशन",rgSub:"आपका एक छोटा सा कदम किसी की पूरी ज़िंदगी बदल सकता है। फ़ॉर्म भरें और हमारी डोनर लिस्ट से जुड़ें।",
+  rg1:"100% मुफ़्त रजिस्ट्रेशन",rg2:"ज़रूरत पड़ने पर ही संपर्क किया जाएगा",rg3:"आप कभी भी अपना नाम हटा सकते हैं",
+  lblName:"पूरा नाम *",lblPhone:"फ़ोन *",lblAge:"उम्र *",lblGroup:"ब्लड ग्रुप *",lblCity:"शहर *",
+  phName:"आपका नाम",phPhone:"10 अंकों का मोबाइल नंबर",phCity:"शहर",choose:"चुनें",
+  vName:"कम से कम 3 अक्षर का नाम लिखें।",vPhone:"सही 10 अंकों का मोबाइल नंबर डालें (6-9 से शुरू)।",vAge:"उम्र 18 से 65 के बीच होनी चाहिए।",vGroup:"ब्लड ग्रुप चुनें।",vCity:"शहर का नाम लिखें।",
+  agree:"मैं अपनी मर्ज़ी से डोनर बनना चाहता/चाहती हूँ और मेरी दी हुई जानकारी सही है।",vAgree:"आगे बढ़ने के लिए इसे टिक करें।",regBtn:"रजिस्टर करें",
+  rqTitle:"इमरजेंसी ब्लड रिक्वेस्ट",rqSub:"रिक्वेस्ट डालें, हम मैचिंग डोनर दिखाएँगे।",
+  lblPatient:"मरीज़ का नाम *",lblContact:"संपर्क नंबर *",lblUnits:"यूनिट *",lblHosp:"अस्पताल",phHosp:"अस्पताल का नाम (वैकल्पिक)",
+  vPatient:"मरीज़ का नाम लिखें।",vUnits:"यूनिट 1 से 10 के बीच होनी चाहिए।",rqBtn:"रिक्वेस्ट भेजें",
+  elTitle:"क्या मैं रक्तदान कर सकता हूँ?",elSub:"एक छोटी सी जाँच करें।",
+  lblEAge:"उम्र",lblEWt:"वज़न (किलो)",lblELast:"पिछला रक्तदान कितने महीने पहले किया था?",hintELast:"(कभी नहीं किया तो 0 लिखें)",lblESick:"क्या अभी आपको बुखार या कोई बीमारी है?",
+  optNo:"नहीं",optYes:"हाँ",phYears:"साल",checkBtn:"जाँच करें",
+  rulesTitle:"रक्तदान के बुनियादी नियम",
+  rule1:"उम्र 18 से 65 साल के बीच हो।",rule2:"वज़न कम से कम 45 किलो हो।",rule3:"हीमोग्लोबिन 12.5 g/dL या उससे ज़्यादा हो।",
+  rule4:"पिछले रक्तदान को कम से कम 3 महीने (महिलाओं के लिए 4 महीने) हो चुके हों।",rule5:"रक्तदान के दिन आप स्वस्थ हों, बुखार या संक्रमण न हो।",
+  ruleNote:"अंतिम निर्णय हमेशा ब्लड बैंक के डॉक्टर का होता है।",
+  cpTitle:"ब्लड ग्रुप संगतता",cpSub:"कौन किसको खून दे सकता है",thGroup:"ब्लड ग्रुप",thGive:"इन्हें दे सकता है",thGet:"इनसे ले सकता है",
+  faqTitle:"अक्सर पूछे जाने वाले सवाल",
+  q1:"रक्तदान में कितना समय लगता है?",a1:"पूरी प्रक्रिया में लगभग 30-45 मिनट लगते हैं, जिसमें असली रक्तदान सिर्फ़ 8-10 मिनट का होता है।",
+  q2:"क्या रक्तदान से कमज़ोरी आती है?",a2:"नहीं। शरीर कुछ घंटों में तरल और कुछ हफ़्तों में लाल रक्त कोशिकाएँ वापस बना लेता है। रक्तदान के बाद आराम करें और पानी पिएँ।",
+  q3:"कितनी बार रक्तदान कर सकते हैं?",a3:"पुरुष हर 3 महीने में और महिलाएँ हर 4 महीने में होल ब्लड डोनेट कर सकती हैं।",
+  q4:"क्या मेरी जानकारी सुरक्षित है?",a4:"इस डेमो वेबसाइट में डेटा सिर्फ़ आपके अपने ब्राउज़र में सेव होता है और किसी सर्वर पर नहीं भेजा जाता।",
+  ftAbout:"डोनर और ज़रूरतमंद लोगों के बीच एक पुल। क्योंकि खून का कोई विकल्प नहीं है।",ftLinks:"क्विक लिंक",ftReg:"रजिस्टर करें",ftReq:"खून की रिक्वेस्ट",
+  ftHelp:"हेल्पलाइन",ftEmerg:"इमरजेंसी",ftBlood:"ब्लड हेल्पलाइन",ftMade:"मानवता के लिए ❤️ से बनाया गया।",
+  nDonors:"{n} डोनर मिले",noDonors:"इस खोज के लिए अभी कोई डोनर नहीं मिला। कोई दूसरा शहर या ब्लड ग्रुप आज़माएँ।",yrs:"साल",
+  dup:"यह मोबाइल नंबर पहले से रजिस्टर्ड है।",thanks:"धन्यवाद {name}! अब आप ब्लड कनेक्ट इंडिया के डोनर हैं। ❤️",
+  rqOkH:"रिक्वेस्ट मिल गई।",
+  rqMatch:"{city} में {n} संगत डोनर मिले। उनसे संपर्क करने के लिए \"डोनर खोजें\" में {city} और {g} खोजें।",
+  rqNone:"{city} में अभी कोई संगत डोनर नहीं मिला। कृपया नज़दीकी ब्लड बैंक या हेल्पलाइन 104 पर संपर्क करें।",
+  eFill:"पहले तीनों फ़ील्ड भरें।",eFailH:"अभी पात्र नहीं हैं:",
+  eAge:"उम्र 18 से 65 के बीच होनी चाहिए।",eWt:"वज़न कम से कम 45 किलो होना चाहिए।",eLast:"पिछले रक्तदान को कम से कम 3 महीने होने चाहिए।",eSick:"बीमारी में रक्तदान न करें, ठीक होने का इंतज़ार करें।",
+  eOkH:"बधाई हो! 🎉",eOkP:"आप रक्तदान के लिए पात्र लगते हैं। अंतिम जाँच ब्लड बैंक में होगी।"
+ }};
+ var KEY='bci_donors_v1',LKEY='bci_lang';
+ var GROUPS=['A+','A-','B+','B-','AB+','AB-','O+','O-'];
+ var CAN_GIVE={'O-':GROUPS.slice(),'O+':['O+','A+','B+','AB+'],'A-':['A-','A+','AB-','AB+'],'A+':['A+','AB+'],'B-':['B-','B+','AB-','AB+'],'B+':['B+','AB+'],'AB-':['AB-','AB+'],'AB+':['AB+']};
+ var SEED=[
+  {name:'Aarav Patel',phone:'9876543210',age:24,group:'O+',city:'Rajkot'},
+  {name:'Priya Sharma',phone:'9898012345',age:29,group:'A+',city:'Ahmedabad'},
+  {name:'Rohan Mehta',phone:'9825098250',age:31,group:'B+',city:'Rajkot'},
+  {name:'Sneha Joshi',phone:'9712345678',age:26,group:'AB+',city:'Surat'},
+  {name:'Vikram Singh',phone:'9811122233',age:35,group:'O-',city:'Delhi'},
+  {name:'Ananya Iyer',phone:'9845012345',age:27,group:'A-',city:'Bengaluru'},
+  {name:'Karan Verma',phone:'9930011223',age:33,group:'B-',city:'Mumbai'},
+  {name:'Meera Nair',phone:'9447012345',age:30,group:'O+',city:'Kochi'}
+ ];
+ var lang='en';
+ try{var sl=localStorage.getItem(LKEY);if(sl==='hi'||sl==='en')lang=sl}catch(e){}
+
+ function $(id){return document.getElementById(id)}
+ function t(k){return (T[lang]&&T[lang][k])||T.en[k]||k}
+ function fill(s,o){return s.replace(/\{(\w+)\}/g,function(m,k){return o[k]!==undefined?o[k]:m})}
+ function esc(s){var d=document.createElement('div');d.textContent=s;return d.innerHTML}
+ function load(){
+  try{var d=JSON.parse(localStorage.getItem(KEY));if(Array.isArray(d))return d}catch(e){}
+  return SEED.slice();
+ }
+ function save(list){try{localStorage.setItem(KEY,JSON.stringify(list))}catch(e){}}
+ var donors=load();
+
+ ['sGroup','dGroup','rGroup'].forEach(function(id){
+  GROUPS.forEach(function(g){var o=document.createElement('option');o.value=g;o.textContent=g;$(id).appendChild(o)});
+ });
+
+ var cb=$('compBody');
+ GROUPS.forEach(function(g){
+  var recv=GROUPS.filter(function(x){return CAN_GIVE[x].indexOf(g)>-1});
+  cb.insertAdjacentHTML('beforeend','<tr><td><span class="bg-badge">'+g+'</span></td><td>'+CAN_GIVE[g].join(', ')+'</td><td>'+recv.join(', ')+'</td></tr>');
+ });
+
+ function render(list){
+  var box=$('results');box.innerHTML='';
+  $('sCount').textContent=list.length?fill(t('nDonors'),{n:list.length}):'';
+  if(!list.length){box.innerHTML='<div class="col-12"><div class="alert alert-warning mb-0">'+esc(t('noDonors'))+'</div></div>';return}
+  list.forEach(function(d){
+   box.insertAdjacentHTML('beforeend','<div class="col-md-6 col-lg-4"><div class="card card-x p-3"><div class="d-flex align-items-center mb-2"><span class="bg-badge me-3" style="font-size:1.1rem">'+esc(d.group)+'</span><div><h6 class="mb-0">'+esc(d.name)+'</h6><small class="text-muted">'+esc(d.city)+' • '+esc(String(d.age))+' '+esc(t('yrs'))+'</small></div></div><a class="btn btn-outline-red btn-sm" href="tel:'+esc(d.phone)+'">📞 '+esc(d.phone)+'</a></div></div>');
+  });
+ }
+ function search(){
+  var g=$('sGroup').value,c=$('sCity').value.trim().toLowerCase();
+  render(donors.filter(function(d){return (!g||d.group===g)&&(!c||d.city.toLowerCase().indexOf(c)>-1)}));
+ }
+ $('sBtn').addEventListener('click',search);
+ $('sCity').addEventListener('keydown',function(e){if(e.key==='Enter')search()});
+ $('sGroup').addEventListener('change',search);
+
+ function check(el,ok){el.classList.toggle('is-invalid',!ok);el.classList.toggle('is-valid',ok);return ok}
+ var phoneRe=/^[6-9]\d{9}$/;
+ ['dPhone','rPhone'].forEach(function(id){$(id).addEventListener('input',function(){this.value=this.value.replace(/\D/g,'')})});
+
+ $('donorForm').addEventListener('submit',function(e){
+  e.preventDefault();
+  var name=$('dName').value.trim(),phone=$('dPhone').value.trim(),age=parseInt($('dAge').value,10),g=$('dGroup').value,city=$('dCity').value.trim();
+  var ok=[
+   check($('dName'),name.length>=3),
+   check($('dPhone'),phoneRe.test(phone)),
+   check($('dAge'),age>=18&&age<=65),
+   check($('dGroup'),g!==''),
+   check($('dCity'),city.length>=2),
+   check($('dAgree'),$('dAgree').checked)
+  ].every(Boolean);
+  var m=$('dMsg');
+  if(!ok){m.className='alert mt-3 d-none mb-0';return}
+  if(donors.some(function(d){return d.phone===phone})){
+   m.className='alert alert-warning mt-3 mb-0';m.textContent=t('dup');return;
+  }
+  donors.unshift({name:name,phone:phone,age:age,group:g,city:city});
+  save(donors);
+  m.className='alert alert-success mt-3 mb-0';
+  m.textContent=fill(t('thanks'),{name:name});
+  this.reset();
+  Array.prototype.forEach.call(this.querySelectorAll('.is-valid,.is-invalid'),function(x){x.classList.remove('is-valid','is-invalid')});
+  search();
+ });
+
+ $('reqForm').addEventListener('submit',function(e){
+  e.preventDefault();
+  var name=$('rName').value.trim(),phone=$('rPhone').value.trim(),g=$('rGroup').value,u=parseInt($('rUnits').value,10),city=$('rCity').value.trim();
+  var ok=[
+   check($('rName'),name.length>=3),
+   check($('rPhone'),phoneRe.test(phone)),
+   check($('rGroup'),g!==''),
+   check($('rUnits'),u>=1&&u<=10),
+   check($('rCity'),city.length>=2)
+  ].every(Boolean);
+  var m=$('rMsg');
+  if(!ok){m.className='alert alert-info mt-3 d-none mb-0';return}
+  var match=donors.filter(function(d){return CAN_GIVE[d.group].indexOf(g)>-1&&d.city.toLowerCase()===city.toLowerCase()});
+  m.className='alert alert-info mt-3 mb-0';
+  var body=match.length?fill(t('rqMatch'),{n:match.length,city:city,g:g}):fill(t('rqNone'),{city:city});
+  m.innerHTML='<strong>'+esc(t('rqOkH'))+'</strong> '+esc(body);
+  $('sGroup').value=g;$('sCity').value=city;search();
+ });
+
+ $('eBtn').addEventListener('click',function(){
+  var age=parseFloat($('eAge').value),wt=parseFloat($('eWt').value),last=parseFloat($('eLast').value),sick=$('eSick').value;
+  var out=$('eOut'),msgs=[];
+  if(isNaN(age)||isNaN(wt)||isNaN(last)){out.className='alert alert-warning mt-3 mb-0';out.textContent=t('eFill');return}
+  if(age<18||age>65)msgs.push(t('eAge'));
+  if(wt<45)msgs.push(t('eWt'));
+  if(last>0&&last<3)msgs.push(t('eLast'));
+  if(sick==='yes')msgs.push(t('eSick'));
+  if(msgs.length){out.className='alert alert-danger mt-3 mb-0';out.innerHTML='<strong>'+esc(t('eFailH'))+'</strong><ul class="mb-0">'+msgs.map(function(x){return'<li>'+esc(x)+'</li>'}).join('')+'</ul>'}
+  else{out.className='alert alert-success mt-3 mb-0';out.innerHTML='<strong>'+esc(t('eOkH'))+'</strong> '+esc(t('eOkP'))}
+ });
+
+ // language
+ function applyLang(l){
+  lang=l;
+  try{localStorage.setItem(LKEY,l)}catch(e){}
+  document.documentElement.lang=l;
+  document.title=t('title');
+  Array.prototype.forEach.call(document.querySelectorAll('[data-i18n]'),function(el){el.textContent=t(el.getAttribute('data-i18n'))});
+  Array.prototype.forEach.call(document.querySelectorAll('[data-i18n-html]'),function(el){el.innerHTML=t(el.getAttribute('data-i18n-html'))});
+  Array.prototype.forEach.call(document.querySelectorAll('[data-i18n-ph]'),function(el){el.setAttribute('placeholder',t(el.getAttribute('data-i18n-ph')))});
+  $('langEn').classList.toggle('active',l==='en');
+  $('langHi').classList.toggle('active',l==='hi');
+  ['dMsg','rMsg','eOut'].forEach(function(id){var m=$(id);m.className='alert mt-3 d-none mb-0';m.textContent=''});
+  search();
+ }
+ $('langEn').addEventListener('click',function(){applyLang('en')});
+ $('langHi').addEventListener('click',function(){applyLang('hi')});
+
+ // counters
+ var done=false;
+ function runCounters(){
+  if(done)return;done=true;
+  Array.prototype.forEach.call(document.querySelectorAll('[data-count]'),function(el){
+   var end=parseInt(el.getAttribute('data-count'),10),cur=0,step=Math.max(1,Math.ceil(end/60));
+   var tm=setInterval(function(){cur+=step;if(cur>=end){cur=end;clearInterval(tm)}el.textContent=cur.toLocaleString('en-IN')+'+'},25);
+  });
+ }
+ if('IntersectionObserver' in window){
+  var io=new IntersectionObserver(function(en){if(en[0].isIntersecting){runCounters();io.disconnect()}},{threshold:.3});
+  io.observe(document.querySelector('.stat'));
+ }else{runCounters()}
+
+ $('yr').textContent=new Date().getFullYear();
+ var topBtn=$('toTop');
+ window.addEventListener('scroll',function(){topBtn.style.display=window.scrollY>400?'block':'none'});
+ topBtn.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'})});
+ Array.prototype.forEach.call(document.querySelectorAll('.nav-link'),function(a){
+  a.addEventListener('click',function(){var n=$('nav');if(n.classList.contains('show'))bootstrap.Collapse.getOrCreateInstance(n).hide()});
+ });
+
+ applyLang(lang);
+})();
+</script>
+</body>
+</html>
