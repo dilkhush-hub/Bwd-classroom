@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>resum</title>
+    </head>
+    <body>
+
+    </body>
+    <h1 ALIGN="center">RESUM</h1>
+        <table  border = "1"width="500" height="250">
+            <tr>
+                <th colspan="2">PERSONAL INFORMATION</th>
+              <tr>
+
+                
+             <th>name</th>
+             <td> dilkhush</td>
+                
+            </tr>
+            <tr>
+                <th>email</th>
+                <td>jhadilkhush45@gmail.com</td>
+            </tr>
+            <tr>
+                <th>phone</th>
+                <td>+91 8541823023</td>
+            </tr>
+            <tr>
+                <th>address></th>
+                <td> gujrat</td>
+            </tr>
+            <tr>
+                <th>gender</th>
+                <td>male</td>
+            </tr>
+        <tr>
+         <th colspan="2"> EDUCATION QUALIFICATION</th>
+        </tr>
+        <tr>
+            <th>course</th>
+            <td> bca</td>
+        </tr>
+        <tr>
+              <th>college</th>
+                <td> marwadi university</td>
+        </tr>
+        <tr>
+            <th>year</th>
+            <td>2025-2028</td>
+        </tr>
+        
+        <th colspan="2"> TECHNICAL SKILLS</th>
+        <tr>
+        <td colspan="2">
+                  html
+        </td>
+            
+            
+        </tr>
+        <th colspan="2">HOBBIES</th>
+        <tr>      
+            <td colspan="2">
+            Eating,    Reading,     Travelling
+        </td>
+        </tr>
+        <tr>
+            <th colspan="2">LANGUAGE</th>
+        </tr>
+        <tr>
+            <td colspan="2">
+            ENGLISH,      HINDI
+        </td>
+    
+        </tr>
+             
+                          
+
+
+
+            
