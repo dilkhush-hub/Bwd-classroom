@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Change Message</title>
+    <link rel="stylesheet" href="work.css">
+</head>
+<body>
+
+    <p id="message">Welcome Student!</p>
+    <button onclick="changeMessage()">Click Me</button>
+
+    <script src="work.js"></script>
+</body>
+</html>
