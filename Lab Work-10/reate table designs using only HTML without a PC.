@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Colspan Example</title>
+
+    <style>
+        table {
+            width: 300px;
+            height: 250px;
+            border-collapse: collapse;
+        }
+
+        td {
+            border: 3px solid black;
+        }
+
+        .top {
+            text-align: center;
+            font-size: 22px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <table>
+
+        <!-- First Row -->
+        <tr>
+            <td>
+             width: 30px;
+             height: 25px;
+            </td>
+
+            <td class="top" colspan="2">
+                colspan=2
+            </td>
+        </tr>
+
+        <!-- Second Row -->
+        <tr>
+            <td>
+             width: 30px;
+             height: 25px;
+            </td>
+            <td>
+             width: 30px;
+             height: 25px;
+            </td>
+            <td>
+             width: 30px;
+             height: 25px;
+            </td>
+        </tr>
+
+    </table>
+
+</body>
+</html>
