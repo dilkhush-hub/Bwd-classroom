@@ -1,0 +1,28 @@
+
+<html>
+    <head>
+        <title>
+            resum
+        </title>
+    </head>
+
+  <body>
+    <h1> this is table</h1>
+  </body>
+  
+  <table border="1" width="500" height="250">
+    <tr>
+        <td></td>
+        <td rowspan="2"></td>
+    </tr>
+       
+       <tr>
+        <td></td>
+        
+       </tr>
+
+       </html>
+    
+      
+        
+Displaying Untitled-1.html.
